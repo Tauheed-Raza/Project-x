@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Gallery | Hello, world!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --ink: #f5f7ff; --muted: #a7b0ca; --line: rgba(255,255,255,.13); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 112px 24px 48px; color: var(--ink); font-family: 'DM Sans', sans-serif; background: #0b1020; }
+    body::before, body::after { content: ''; position: fixed; z-index: -1; width: 48vw; height: 48vw; min-width: 420px; min-height: 420px; border-radius: 50%; filter: blur(100px); opacity: .35; animation: drift 14s ease-in-out infinite alternate; }
+    body::before { top: -24%; left: -10%; background: #5444ff; } body::after { right: -14%; bottom: -30%; background: #00c9b7; animation-delay: -6s; }
+    .grid { position: fixed; inset: 0; z-index: -1; opacity: .19; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 90%); }
+    .site-nav { position: fixed; top: 24px; left: 50%; z-index: 2; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 99px; background: rgba(11,16,32,.72); backdrop-filter: blur(16px); }
+    .site-nav a { padding: 9px 15px; border-radius: 99px; color: var(--muted); text-decoration: none; font-size: .88rem; transition: color .2s, background .2s; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); background: rgba(255,255,255,.11); }
+    main { width: min(100%, 1000px); margin: 0 auto; padding: clamp(28px, 6vw, 56px); border: 1px solid var(--line); border-radius: 30px; background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035)); box-shadow: 0 32px 100px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.12); backdrop-filter: blur(22px); animation: arrive .8s cubic-bezier(.2,.8,.2,1) both; }
+    .eyebrow { color: #8debd8; font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 14px 0 12px; font: 700 clamp(2.8rem, 8vw, 5rem)/1 'Space Grotesk', sans-serif; letter-spacing: -.07em; }
+    h1 span { color: transparent; background: linear-gradient(95deg, #a99cff 10%, #72e7e2 82%); background-clip: text; -webkit-background-clip: text; }
+    .intro { margin: 0 0 30px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: rgba(255,255,255,.045); transition: transform .25s, border-color .25s; }
+    figure:hover { transform: translateY(-5px); border-color: rgba(255,255,255,.32); }
+    .art { position: relative; display: grid; place-items: center; aspect-ratio: 1.22; overflow: hidden; }
+    .art::before, .art::after { content: ''; position: absolute; border-radius: 50%; }
+    .art-one { background: linear-gradient(140deg, #171a48, #5b36a9 58%, #f38bba); }
+    .art-one::before { width: 58%; aspect-ratio: 1; background: linear-gradient(135deg, #ffd9a1, #ff6b9b); box-shadow: 0 0 65px rgba(255,153,186,.55); }
+    .art-one::after { width: 90%; height: 28%; bottom: -14%; background: rgba(20,17,61,.55); filter: blur(8px); }
+    .art-two { background: linear-gradient(145deg, #073b46, #0f9b91 55%, #b8efce); }
+    .art-two::before { width: 47%; aspect-ratio: 1; border: 2px solid rgba(221,255,236,.8); box-shadow: 0 0 0 16px rgba(221,255,236,.12), 0 0 0 34px rgba(221,255,236,.08); }
+    .art-two::after { width: 18%; aspect-ratio: 1; background: #e1ffc0; box-shadow: 0 0 32px #e1ffc0; }
+    .art-three { background: linear-gradient(145deg, #1d194b, #4341a0 50%, #ec9bca); }
+    .art-three::before { width: 66%; height: 52%; border-radius: 48% 52% 34% 66% / 58% 40% 60% 42%; background: linear-gradient(135deg, #c5bbff, #ffb8de 65%, #ffc982); transform: rotate(-24deg); box-shadow: 0 18px 45px rgba(15,10,53,.35); }
+    .art-three::after { width: 9px; aspect-ratio: 1; top: 22%; right: 22%; background: #fff0ba; box-shadow: 0 0 18px #fff0ba; }
+    figcaption { padding: 15px 17px 17px; }
+    figcaption strong { display: block; margin-bottom: 4px; font-size: .98rem; }
+    figcaption span { color: var(--muted); font-size: .85rem; }
+    @keyframes drift { to { transform: translate(8vw, 7vh) scale(1.12); } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (max-width: 700px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { body { padding: 100px 16px 28px; } .site-nav { top: 16px; } .site-nav a { padding: 9px 11px; font-size: .82rem; } main { padding: 28px 22px; } .gallery { grid-template-columns: 1fr; } .art { aspect-ratio: 1.6; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+  </nav>
+  <main>
+    <div class="eyebrow">A few things to see</div>
+    <h1>The <span>gallery.</span></h1>
+    <p class="intro">A small collection of color, shape, and happy accidents. These illustrations are made with CSS, so the page stays light and self-contained.</p>
+    <section class="gallery" aria-label="Artwork collection">
+      <figure><div class="art art-one" role="img" aria-label="A glowing sunset over abstract hills"></div><figcaption><strong>Golden hour</strong><span>Warm light, slow evenings</span></figcaption></figure>
+      <figure><div class="art art-two" role="img" aria-label="A glowing circle surrounded by ripples"></div><figcaption><strong>Still waters</strong><span>A little room to breathe</span></figcaption></figure>
+      <figure><div class="art art-three" role="img" aria-label="A pastel abstract planet floating in space"></div><figcaption><strong>Daydream</strong><span>Somewhere between here and there</span></figcaption></figure>
+    </section>
+  </main>
+</body>
+</html>
